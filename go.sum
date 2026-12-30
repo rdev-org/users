@@ -20,14 +20,8 @@ github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWE
 github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
 github.com/puzpuzpuz/xsync/v3 v3.5.1 h1:GJYJZwO6IdxN/IKbneznS6yPkVC+c3zyY/j19c++5Fg=
 github.com/puzpuzpuz/xsync/v3 v3.5.1/go.mod h1:VjzYrABPabuM4KyBh1Ftq6u8nhwY5tBPKP9jpmh0nnA=
-github.com/rdev-org/helpers v0.0.0-20261230092240-588f0e0af9d3 h1:aUmRCxV0/454GyMGalNJ3EF1LCi9HZZMeike0cJJt+E=
-github.com/rdev-org/helpers v0.0.0-20261230092240-588f0e0af9d3/go.mod h1:6dDP8Fh8VsoQXZN5ifySZnfj8jSQqdLrEBheVMwdciY=
-github.com/rdev-org/helpers v0.0.0-20261230102257-3a9ba91c340a h1:fnzo6w26akVeToS7poMa666imFhqE5dYgdFxROPAxtU=
-github.com/rdev-org/helpers v0.0.0-20261230102257-3a9ba91c340a/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
-github.com/rdev-org/helpers v0.0.0-20261230103139-410f7bca0db2 h1:SS6yBv6f4Y/m7dNfNPdS2m+O4vllScitFCyDksI54hs=
-github.com/rdev-org/helpers v0.0.0-20261230103139-410f7bca0db2/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
-github.com/rdev-org/helpers v0.0.0-20261230103536-091d5068fe14 h1:NXxWSckuMiXd6zLuZ5WUvaKe1IRYeO5gy59yzeC72aI=
-github.com/rdev-org/helpers v0.0.0-20261230103536-091d5068fe14/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
+github.com/rdev-org/contracts v0.0.0-20261230100753-1f690496de45 h1:62kkS7MvZeDAIQ3yrczlXVl5Q3Y5xl7//WYGtZyjByc=
+github.com/rdev-org/contracts v0.0.0-20261230100753-1f690496de45/go.mod h1:F1DR5eQR0FWVpjpAl2VCFNGByIfkCHzinJflm8RtVnE=
 github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97 h1:K9lI6/9aqU99YjGg1ROKe97Lhj3xE8lRd4i7cP1fyAU=
 github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
