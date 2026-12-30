@@ -22,6 +22,8 @@ github.com/puzpuzpuz/xsync/v3 v3.5.1 h1:GJYJZwO6IdxN/IKbneznS6yPkVC+c3zyY/j19c++
 github.com/puzpuzpuz/xsync/v3 v3.5.1/go.mod h1:VjzYrABPabuM4KyBh1Ftq6u8nhwY5tBPKP9jpmh0nnA=
 github.com/rdev-org/contracts v0.0.0-20261230100753-1f690496de45 h1:62kkS7MvZeDAIQ3yrczlXVl5Q3Y5xl7//WYGtZyjByc=
 github.com/rdev-org/contracts v0.0.0-20261230100753-1f690496de45/go.mod h1:F1DR5eQR0FWVpjpAl2VCFNGByIfkCHzinJflm8RtVnE=
+github.com/rdev-org/contracts v0.0.0-20261230112008-80b88591233f h1:yJROZVgV3fzPda/1g+sErkttr1nwHzT4EnwkFIHTGHo=
+github.com/rdev-org/contracts v0.0.0-20261230112008-80b88591233f/go.mod h1:gyWPNn868RB8xFxUU+n60WRc9cYWxzKEdvlVhcQME8s=
 github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97 h1:K9lI6/9aqU99YjGg1ROKe97Lhj3xE8lRd4i7cP1fyAU=
 github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=

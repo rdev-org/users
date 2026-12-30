@@ -7,18 +7,18 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/rdev-org/contracts/pb/users"
+	pb "github.com/rdev-org/contracts/pb/users"
 	"github.com/rdev-org/users/repository"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
 
 type AuthenticationService interface {
-	users.AuthenticationServer
+	pb.AuthenticationServer
 }
 
 type authenticationSvc struct {
-	users.UnimplementedAuthenticationServer
+	pb.UnimplementedAuthenticationServer
 
 	r repository.AuthenticationRepository
 }
@@ -29,7 +29,7 @@ func NewAuthenticationService(r repository.AuthenticationRepository) Authenticat
 	}
 }
 
-func (s *authenticationSvc) Login(ctx context.Context, req *users.LoginReq) (*users.LoginRes, error) {
+func (s *authenticationSvc) Login(ctx context.Context, req *pb.LoginReq) (*pb.LoginRes, error) {
 	user, err := s.r.GetUsernameOrEmail(ctx, req.GetUsername())
 	if err != nil {
 		log.Printf("[Authentication] service - get username or email %v", err)
@@ -44,5 +44,5 @@ func (s *authenticationSvc) Login(ctx context.Context, req *users.LoginReq) (*us
 	fmt.Println("USER: ", user)
 	fmt.Println()
 
-	return &users.LoginRes{Token: "12345"}, nil
+	return &pb.LoginRes{Token: "12345"}, nil
 }

@@ -3,7 +3,7 @@ package container
 import (
 	"log"
 
-	"github.com/rdev-org/contracts/pb/users"
+	pb "github.com/rdev-org/contracts/pb/users"
 	"github.com/rdev-org/users/config"
 	"github.com/rdev-org/users/repository"
 	"github.com/rdev-org/users/service"
@@ -34,7 +34,7 @@ func (c *Container) RegisterAuthenticationService() {
 	r := repository.NewAuthenticationService(c.db)
 
 	s := service.NewAuthenticationService(r)
-	users.RegisterAuthenticationServer(c.GrpcServer, s)
+	pb.RegisterAuthenticationServer(c.GrpcServer, s)
 }
 
 func (c *Container) Close() {
