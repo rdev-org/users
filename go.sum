@@ -28,6 +28,10 @@ github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97 h1:K9lI6/9aqU99Yj
 github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
 github.com/rdev-org/helpers v0.0.0-20261231025635-ab8958d6a094 h1:pJSgccU8NZRXVoU1YMHqnJkuteFDoOgkQxgz72UiDac=
 github.com/rdev-org/helpers v0.0.0-20261231025635-ab8958d6a094/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
+github.com/rdev-org/helpers v0.0.0-20261231033113-2e80b45d49ef h1:1/OlXRlp49YzeaTe94wxnKIka1SC/VoVaPhFlzG0xyY=
+github.com/rdev-org/helpers v0.0.0-20261231033113-2e80b45d49ef/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
+github.com/rdev-org/helpers v0.0.0-20261231033412-c9e9eadb2ce0 h1:naGV40i3/WkiapnXwKKjlja8ZgFSM/+7DR+dbX+flWY=
+github.com/rdev-org/helpers v0.0.0-20261231033412-c9e9eadb2ce0/go.mod h1:10YufP/Od/4th+0oT01M/zDe0k//ANGLWOU2ee7rVc0=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/tmthrgd/go-hex v0.0.0-20190904060850-447a3041c3bc h1:9lRDQMhESg+zvGYmW5DyG0UqvY96Bu5QYsTLvCHdrgo=

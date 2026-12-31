@@ -11,7 +11,10 @@ import (
 )
 
 func main() {
-	cfg, err := config.Load()
+	startupCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	cfg, err := config.Load(startupCtx)
 	if err != nil {
 		log.Fatalf("User Service error loading config: %v", err)
 	}
@@ -22,19 +25,23 @@ func main() {
 	}
 
 	server := app.Application{
-		Name:       cfg.SERVICE_NAME,
-		Address:    cfg.SERVICE_ADDR,
-		GRPCServer: cfg.GrpcServer,
+		Name:            cfg.SERVICE_NAME,
+		Address:         cfg.SERVICE_ADDR,
+		GRPCServer:      cfg.GrpcServer,
+		ShutdownTimeout: 10 * time.Second,
 	}
 
-	server.RunGRPC(func() {
+	err = server.RunGRPC(func() {
 		log.Println("User Service shutting down gracefully...")
 
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 
 		if err := c.Close(shutdownCtx); err != nil {
 			log.Printf("User Service shutdown error: %v", err)
 		}
 	})
+	if err != nil {
+		log.Fatalf("User Service exited with error: %v", err)
+	}
 }

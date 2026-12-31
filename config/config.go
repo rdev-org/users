@@ -1,7 +1,9 @@
 package config
 
 import (
+	"context"
 	"errors"
+	"fmt"
 
 	"github.com/joho/godotenv"
 	"github.com/rdev-org/helpers/app"
@@ -21,7 +23,8 @@ type Config struct {
 	EmailGRPCAddr string
 }
 
-func Load() (*Config, error) {
+func Load(ctx context.Context) (*Config, error) {
+	// Ignore error: in containers/prod, variables come from the environment.
 	_ = godotenv.Load()
 
 	jwtKey := app.GetEnv("JWT_KEY", "")
@@ -35,7 +38,10 @@ func Load() (*Config, error) {
 		return nil, err
 	}
 
-	db := database.NewDBConnect()
+	db, err := database.NewDBConnect(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("connect database: %w", err)
+	}
 	if db == nil {
 		return nil, errors.New("database connection is nil")
 	}
