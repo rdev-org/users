@@ -6,8 +6,10 @@ import (
 	"errors"
 	"log"
 	"strings"
+	"uuid"
 
 	pb "github.com/rdev-org/contracts/pb/users"
+	"github.com/rdev-org/helpers/jwt"
 	"github.com/rdev-org/users/repository"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -45,5 +47,13 @@ func (s *authenticationSvc) Login(ctx context.Context, req *pb.LoginReq) (*pb.Lo
 	}
 
 	_ = user // TODO: verify password hash and sign JWT/session token.
-	return &pb.LoginRes{Token: "12345"}, nil
+
+	token, err := jwt.GenerateToken(uuid.NewV4())
+
+	if err != nil {
+		log.Printf("[Authentication] service - generate token: %v", err)
+		return nil, status.Error(codes.Internal, "something went wrong")
+	}
+
+	return &pb.LoginRes{Token: token}, nil
 }
