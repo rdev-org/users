@@ -1,6 +1,8 @@
 package config
 
 import (
+	"errors"
+
 	"github.com/joho/godotenv"
 	"github.com/rdev-org/helpers/app"
 	"github.com/rdev-org/helpers/database"
@@ -9,30 +11,47 @@ import (
 	"google.golang.org/grpc"
 )
 
-type (
-	Config struct {
-		DB           *bun.DB
-		SERVICE_NAME string
-		SERVICE_ADDR string
-		GrpcServer   *grpc.Server
+type Config struct {
+	DB               *bun.DB
+	SERVICE_NAME     string
+	SERVICE_ADDR     string
+	GrpcServer       *grpc.Server
+	EnableReflection bool
 
-		EmailGRPCAddr string
-	}
-)
+	EmailGRPCAddr string
+}
 
 func Load() (*Config, error) {
 	_ = godotenv.Load()
 
-	jwt.SetJWTKey(app.GetEnv("JWT_KEY", ""))
+	jwtKey := app.GetEnv("JWT_KEY", "")
+	if jwtKey == "" {
+		return nil, errors.New("JWT_KEY is required")
+	}
+	jwt.SetJWTKey(jwtKey)
 
-	config := &Config{
-		DB:           database.NewDBConnect(),
-		SERVICE_NAME: app.GetEnv("SERVICE_NAME", "User GRPC Service"),
-		SERVICE_ADDR: app.GetEnv("USER_GRPC_ADDR", "localhost:50051"),
-		GrpcServer:   app.NewGRPCServer(),
-
-		EmailGRPCAddr: app.GetEnv("NOTIFICATION_GRPC_ADDR", "localhost:50052"),
+	enableReflection, err := app.ParseBoolEnv("GRPC_ENABLE_REFLECTION", false)
+	if err != nil {
+		return nil, err
 	}
 
-	return config, nil
+	db := database.NewDBConnect()
+	if db == nil {
+		return nil, errors.New("database connection is nil")
+	}
+
+	grpcServer := app.NewGRPCServer()
+	if grpcServer == nil {
+		_ = db.Close()
+		return nil, errors.New("grpc server is nil")
+	}
+
+	return &Config{
+		DB:               db,
+		SERVICE_NAME:     app.GetEnv("SERVICE_NAME", "User GRPC Service"),
+		SERVICE_ADDR:     app.GetEnv("USER_GRPC_ADDR", "localhost:50051"),
+		GrpcServer:       grpcServer,
+		EnableReflection: enableReflection,
+		EmailGRPCAddr:    app.GetEnv("NOTIFICATION_GRPC_ADDR", "localhost:50052"),
+	}, nil
 }

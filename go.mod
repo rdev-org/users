@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/joho/godotenv v1.5.1
 	github.com/rdev-org/contracts v0.0.0-20261230112008-80b88591233f
-	github.com/rdev-org/helpers v0.0.0-20261230104000-85af44b1fe97
+	github.com/rdev-org/helpers v0.0.0-20261231025635-ab8958d6a094
 	github.com/uptrace/bun v1.3.0
 	google.golang.org/grpc v1.86.0
 )

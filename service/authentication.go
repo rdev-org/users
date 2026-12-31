@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"log"
+	"strings"
 
 	pb "github.com/rdev-org/contracts/pb/users"
 	"github.com/rdev-org/users/repository"
@@ -30,19 +30,20 @@ func NewAuthenticationService(r repository.AuthenticationRepository) Authenticat
 }
 
 func (s *authenticationSvc) Login(ctx context.Context, req *pb.LoginReq) (*pb.LoginRes, error) {
-	user, err := s.r.GetUsernameOrEmail(ctx, req.GetUsername())
-	if err != nil {
-		log.Printf("[Authentication] service - get username or email %v", err)
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, status.Error(codes.NotFound, "user not found")
-		}
-
-		return nil, status.Error(codes.Internal, "something went wrong.")
+	username := strings.TrimSpace(req.GetUsername())
+	if username == "" {
+		return nil, status.Error(codes.InvalidArgument, "username is required")
 	}
 
-	fmt.Println()
-	fmt.Println("USER: ", user)
-	fmt.Println()
+	user, err := s.r.GetUsernameOrEmail(ctx, username)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, status.Error(codes.Unauthenticated, "invalid credentials")
+		}
+		log.Printf("[Authentication] service - get username or email: %v", err)
+		return nil, status.Error(codes.Internal, "something went wrong")
+	}
 
+	_ = user // TODO: verify password hash and sign JWT/session token.
 	return &pb.LoginRes{Token: "12345"}, nil
 }
