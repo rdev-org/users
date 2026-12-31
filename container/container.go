@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	pb "github.com/rdev-org/contracts/pb/users"
 	"github.com/rdev-org/users/config"
@@ -17,18 +18,24 @@ import (
 )
 
 type Container struct {
-	db         *bun.DB
-	GrpcServer *grpc.Server
-	healthSrv  *health.Server
-	reflection bool
+	db              *bun.DB
+	Name            string
+	Address         string
+	GrpcServer      *grpc.Server
+	ShutdownTimeout time.Duration
+	healthSrv       *health.Server
+	reflection      bool
 }
 
 func NewContainer(cfg *config.Config) *Container {
 	return &Container{
-		db:         cfg.DB,
-		GrpcServer: cfg.GrpcServer,
-		healthSrv:  health.NewServer(),
-		reflection: cfg.EnableReflection, // add this bool to config.Config
+		db:              cfg.DB,
+		Name:            cfg.SERVICE_NAME,
+		Address:         cfg.SERVICE_ADDR,
+		GrpcServer:      cfg.GrpcServer,
+		reflection:      cfg.EnableReflection, // add this bool to config.Config
+		ShutdownTimeout: cfg.ShutdownTimeout,
+		healthSrv:       health.NewServer(),
 	}
 }
 

@@ -25,10 +25,10 @@ func main() {
 	}
 
 	server := app.Application{
-		Name:            cfg.SERVICE_NAME,
-		Address:         cfg.SERVICE_ADDR,
-		GRPCServer:      cfg.GrpcServer,
-		ShutdownTimeout: 10 * time.Second,
+		Name:            c.Name,
+		Address:         c.Address,
+		GRPCServer:      c.GrpcServer,
+		ShutdownTimeout: c.ShutdownTimeout,
 	}
 
 	err = server.RunGRPC(func() {

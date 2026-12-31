@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/joho/godotenv"
 	"github.com/rdev-org/helpers/app"
@@ -19,6 +20,7 @@ type Config struct {
 	SERVICE_ADDR     string
 	GrpcServer       *grpc.Server
 	EnableReflection bool
+	ShutdownTimeout  time.Duration
 
 	EmailGRPCAddr string
 }
@@ -34,6 +36,11 @@ func Load(ctx context.Context) (*Config, error) {
 	jwt.SetJWTKey(jwtKey)
 
 	enableReflection, err := app.ParseBoolEnv("GRPC_ENABLE_REFLECTION", false)
+	if err != nil {
+		return nil, err
+	}
+
+	shutdownTimeout, err := app.ParsePositiveIntEnv("SHUTDOWN_TIMEOUT", 10)
 	if err != nil {
 		return nil, err
 	}
@@ -58,6 +65,7 @@ func Load(ctx context.Context) (*Config, error) {
 		SERVICE_ADDR:     app.GetEnv("USER_GRPC_ADDR", "localhost:50051"),
 		GrpcServer:       grpcServer,
 		EnableReflection: enableReflection,
+		ShutdownTimeout:  time.Duration(shutdownTimeout) * time.Second,
 		EmailGRPCAddr:    app.GetEnv("NOTIFICATION_GRPC_ADDR", "localhost:50052"),
 	}, nil
 }
